@@ -1,0 +1,215 @@
+{
+  "baseline": {
+    "bal_acc": 0.9496359620599633,
+    "fpr": 0.10038882997525628,
+    "mitm_recall": 1.0
+  },
+  "shuffled_bal_acc": [
+    0.4996849859455268,
+    0.49949113114277405,
+    0.499948658285273,
+    0.5001253991831168,
+    0.500190976788714
+  ],
+  "control1_pass": true,
+  "addback": [
+    {
+      "group": "artifact (MITM-only quirk)",
+      "new_cols": 5,
+      "bal_acc": 0.9839,
+      "d_bal_acc": 0.0343,
+      "fpr": 0.0322,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "address / time",
+      "new_cols": 9,
+      "bal_acc": 0.9962,
+      "d_bal_acc": 0.0466,
+      "fpr": 0.0074,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "ID-like",
+      "new_cols": 5,
+      "bal_acc": 0.9728,
+      "d_bal_acc": 0.0232,
+      "fpr": 0.0541,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "ports (added back later as a control)",
+      "new_cols": 2,
+      "bal_acc": 0.9921,
+      "d_bal_acc": 0.0425,
+      "fpr": 0.0156,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "text (numeric-only rule)",
+      "new_cols": 26,
+      "bal_acc": 1.0,
+      "d_bal_acc": 0.0504,
+      "fpr": 0.0,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "ALL dropped groups",
+      "new_cols": 47,
+      "bal_acc": 1.0,
+      "d_bal_acc": 0.0504,
+      "fpr": 0.0,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    }
+  ],
+  "single_feature": [
+    {
+      "feature": "tcp.len",
+      "bal_acc": 0.8319,
+      "review": true
+    },
+    {
+      "feature": "tcp.ack",
+      "bal_acc": 0.6268,
+      "review": false
+    },
+    {
+      "feature": "udp.time_delta",
+      "bal_acc": 0.5046,
+      "review": false
+    },
+    {
+      "feature": "dns.retransmission",
+      "bal_acc": 0.5039,
+      "review": false
+    },
+    {
+      "feature": "dns.qry.qu",
+      "bal_acc": 0.5039,
+      "review": false
+    },
+    {
+      "feature": "dns.qry.name",
+      "bal_acc": 0.5004,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.syn",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http.response",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http.content_length",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.conflag.cleansess",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.conflags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.hdrflags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.rst",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.fin",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.flags.ack",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.flags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "dns.retransmit_request",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.msgtype",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.proto_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.topic_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.ver",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.synack",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "arp.hw.size",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "arp.opcode",
+      "bal_acc": 0.5,
+      "review": false
+    }
+  ],
+  "integrity": {
+    "row numbers valid": true,
+    "no repeats inside a set": true,
+    "train and test do not overlap": true,
+    "no identical vector + label in both sets": true,
+    "no repeated vector + label in train + test": true,
+    "no forbidden column is a feature": true,
+    "kept columns numeric and finite": true,
+    "attack share within 1 point": true
+  },
+  "control4_pass": true
+}

@@ -341,3 +341,71 @@ A later feature set B gets its own name (for example `derived`) and its own spli
 ## Change log (continued)
 
 - [fill in date]: Added section 12 (numeric-only split results). Stratification changed from type to label after `DDoS_ICMP` was left with 1 row. Split files are named `train_split_numeric.npy`, `test_split_numeric.npy` and so on.
+
+### 13.9 Follow-up: how "empty" is written differs by label (Cells 13 and 14)
+
+Source: notebook `src/notebooks/03_controls_numeric.ipynb`, Cells 13 and 14, training rows only (23,463; 2,829 normal and 20,634 attack). Run date: [fill in].
+Tags as above: **[observed]**, **[inferred]**, **[proposed]**, **[pending]**.
+
+**Corrections.** This subsection replaces three earlier explanations:
+- Section 8.3 and the text-group reading in 13.3 said the MQTT and DNS text columns separate the labels because "MQTT traffic is present only in normal flows". That was wrong. Real MQTT text is almost absent from the training rows (1 normal row), and the leak is a difference in how an empty value is written.
+- Section 13.3 called `tcp.options` "protocol content, possibly the attack tools' TCP stack". The data below does not support that. See the `tcp.options` row.
+- Section 13.6 item 3 left Option B open. See the implications below.
+
+**Cell 13: values by label** (training rows)
+
+| Column | Value | Normal | Attack |
+|---|---|---|---|
+| `mqtt.protoname` | `0` | 2,828 | 0 |
+| | `0.0` | 0 | 20,634 |
+| | `MQTT` | 1 | 0 |
+| `mqtt.topic` | `0` | 2,829 | 0 |
+| | `0.0` | 0 | 20,634 |
+| `mqtt.conack.flags` | `0` | 2,829 | 0 |
+| | `0.0` | 0 | 20,634 |
+| `dns.qry.name.len` | `0` | 2,807 | 0 |
+| | `0.0` | 0 | 20,589 |
+| | `1.0` | 0 | 45 |
+| | hostnames (`0.debian.pool.ntp.org`, `1.debian.pool.ntp.org`, `2.debian.pool.ntp.org`, `3.debian.pool.ntp.org`, `_googlecast._tcp.local`) | 22 | 0 |
+
+**Cell 14: share of each value type, by label** (share of rows whose value is exactly `0`, exactly `0.0`, or anything else)
+
+| Column | `0` normal / attack | `0.0` normal / attack | other normal / attack |
+|---|---|---|---|
+| `mqtt.conack.flags` | 1.000 / 0.000 | 0.000 / 1.000 | 0.000 / 0.000 |
+| `mqtt.msg` | 1.000 / 0.000 | 0.000 / 1.000 | 0.000 / 0.000 |
+| `mqtt.protoname` | 1.000 / 0.000 | 0.000 / 1.000 | 0.000 / 0.000 |
+| `mqtt.topic` | 1.000 / 0.000 | 0.000 / 1.000 | 0.000 / 0.000 |
+| `dns.qry.name.len` | 0.992 / 0.000 | 0.000 / 0.998 | 0.008 / 0.002 |
+| `ip.src_host` | 0.984 / 0.004 | 0.000 / 0.000 | 0.016 / 0.996 |
+| `ip.dst_host` | 0.984 / 0.000 | 0.000 / 0.004 | 0.016 / 0.996 |
+| `tcp.options` | 0.988 / 0.001 | 0.000 / 0.403 | 0.012 / 0.596 |
+| `http.file_data` | 0.000 / 0.069 | 1.000 / 0.722 | 0.000 / 0.208 |
+| `http.referer` | 0.000 / 0.275 | 1.000 / 0.723 | 0.000 / 0.002 |
+| `http.request.full_uri` | 0.000 / 0.185 | 1.000 / 0.699 | 0.000 / 0.117 |
+| `http.request.method` | 0.000 / 0.184 | 1.000 / 0.699 | 0.000 / 0.117 |
+| `http.request.uri.query` | 0.000 / 0.201 | 1.000 / 0.745 | 0.000 / 0.054 |
+| `http.request.version` | 0.000 / 0.188 | 1.000 / 0.695 | 0.000 / 0.117 |
+| `arp.dst.proto_ipv4` | 0.999 / 0.948 | 0.000 / 0.004 | 0.001 / 0.048 |
+| `arp.src.proto_ipv4` | 0.999 / 0.948 | 0.000 / 0.052 | 0.001 / 0.000 |
+| `tcp.payload` | 0.298 / 0.344 | 0.000 / 0.197 | 0.702 / 0.459 |
+| `tcp.srcport` | 0.000 / 0.000 | 0.012 / 0.048 | 0.988 / 0.951 |
+| `frame.time` | 0.000 / 0.000 | 0.000 / 0.004 | 1.000 / 0.996 |
+
+**What the data shows**
+- **[observed]** The four MQTT columns and `dns.qry.name.len` separate the labels through formatting alone: normal rows hold `0`, attack rows hold `0.0`.
+- **[observed]** `ip.src_host` and `ip.dst_host` hold `0` (no address) in 98.4% of normal rows, and a real address in 99.6% of attack rows. This explains their near-perfect single-column scores in Cell 12.
+- **[observed]** `tcp.options` holds `0` in 98.8% of normal rows. In attack rows it holds `0.0` (40.3%) or a real option string (59.6%). Normal rows almost never carry real TCP options.
+- **[observed]** The HTTP columns are the reverse: normal rows hold `0.0` in every row, attack rows hold a mix. They add about nothing for the binary task (Cell 12).
+- **[observed]** `arp.*`, `frame.time`, `tcp.srcport` and `tcp.payload` show little or no formatting difference between the labels.
+
+**What it suggests**
+- **[inferred]** The normal rows seem to have been recorded differently from the attack rows: empty or missing network fields are written as `0` in some columns and `0.0` in others, and address and TCP-option fields are mostly missing in normal rows. This looks like a dataset-assembly artifact, not a property of the traffic. Unverified; check the Edge-IIoTset paper and Kaggle description for how normal traffic was exported.
+- **[inferred]** A text-trained model would learn how a row was written, not what the traffic does. The numeric-only rule avoids this, because numbers parsed as numbers lose the `0` versus `0.0` difference. We have not checked how other studies treated these columns.
+- **[inferred]** If the normal rows were exported differently, some numeric columns may also differ for reasons unrelated to behaviour. `tcp.len`, the one numeric column that carries the model (13.4), deserves that suspicion. The "with and without `tcp.len`" rule stays.
+
+**Implications**
+- **[observed]** No change to the split, the kept columns or the dropped list. Every dropped text column stays dropped, and the tag `split-numeric-v1` is unaffected.
+- **[proposed]** Do not do Option B (features derived from text). The HTTP columns add nothing for the binary task, and the remaining text columns that do help (MQTT, DNS, address, TCP options) carry the formatting or missing-field artifact. Any derived feature, such as string length, would pick it up. Record this as a limitation: text content was not used.
+- **[proposed]** In the report, state that the binary detection scores come from a dataset in which the normal class appears to be recorded differently from the attack classes, so they are an upper bound and may not transfer.
+- **[pending]** Confirm both proposals.
