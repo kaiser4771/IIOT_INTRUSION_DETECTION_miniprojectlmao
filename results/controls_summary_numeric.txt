@@ -1,0 +1,55 @@
+Training rows: 23463   Kept columns: 25
+Attack share in training rows: 0.879
+MITM rows in training rows: 78
+
+== BASELINE (kept columns, real labels, cross-validation on training rows) ==
+{'bal_acc': 0.95, 'fpr': 0.1, 'mitm_recall': 1.0}
+
+== CONTROL 1: SHUFFLED LABELS ==
+Balanced accuracy with shuffled labels: [0.5, 0.499, 0.5, 0.5, 0.5]
+Control 1: PASS
+
+== CONTROL 2: ADD BACK DROPPED GROUPS ==
+artifact (MITM-only quirk) -> 3 columns: ['frame.time', 'tcp.srcport', 'tcp.seq']
+address / time -> 5 columns: ['ip.src_host', 'ip.dst_host', 'arp.src.proto_ipv4', 'arp.dst.proto_ipv4', 'icmp.transmit_timestamp']
+ID-like -> 5 columns: ['tcp.ack_raw', 'tcp.checksum', 'icmp.checksum', 'udp.stream', 'icmp.seq_le']
+ports (added back later as a control) -> 2 columns: ['tcp.dstport', 'udp.port']
+text (numeric-only rule) -> 13 columns: ['http.file_data', 'http.request.uri.query', 'http.request.method', 'http.referer', 'http.request.full_uri', 'http.request.version', 'tcp.options', 'tcp.payload', 'dns.qry.name.len', 'mqtt.conack.flags', 'mqtt.msg', 'mqtt.protoname', 'mqtt.topic']
+                                group  new_cols  bal_acc  d_bal_acc   fpr  mitm_recall  d_mitm  jump
+           artifact (MITM-only quirk)         5    0.984      0.034 0.032          1.0     0.0  True
+                       address / time         9    0.996      0.047 0.007          1.0     0.0  True
+                              ID-like         5    0.973      0.023 0.054          1.0     0.0  True
+ports (added back later as a control)         2    0.992      0.042 0.016          1.0     0.0  True
+             text (numeric-only rule)        26    1.000      0.050 0.000          1.0     0.0  True
+                   ALL dropped groups        47    1.000      0.050 0.000          1.0     0.0  True
+
+== CONTROL 3: SINGLE-FEATURE SCAN ==
+               feature  bal_acc  review
+               tcp.len    0.832    True
+               tcp.ack    0.627   False
+        udp.time_delta    0.505   False
+    dns.retransmission    0.504   False
+            dns.qry.qu    0.504   False
+          dns.qry.name    0.500   False
+    tcp.connection.syn    0.500   False
+         http.response    0.500   False
+   http.content_length    0.500   False
+mqtt.conflag.cleansess    0.500   False
+Features above 0.7: ['tcp.len']
+
+== CONTROL 4: INTEGRITY CHECKS ==
+PASS - row numbers valid
+PASS - no repeats inside a set
+PASS - train and test do not overlap
+PASS - no identical vector + label in both sets
+PASS - no repeated vector + label in train + test
+PASS - no forbidden column is a feature
+PASS - kept columns numeric and finite
+PASS - attack share within 1 point
+Info: identical feature vectors in both sets (conflicting labels only): 6
+
+== VERDICT ==
+Control 1 (shuffled labels): PASS
+Control 2 (add-back), groups with a jump: ['artifact (MITM-only quirk)', 'address / time', 'ID-like', 'ports (added back later as a control)', 'text (numeric-only rule)', 'ALL dropped groups']
+Control 3 (single feature), features to review: ['tcp.len']
+Control 4 (integrity): PASS
