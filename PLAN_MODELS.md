@@ -113,3 +113,4 @@ Each model ranks its own columns. Teammate C receives each final model, its colu
 - 2026-12-08: LightGBM full model evaluated on the test rows once (results/lgbm_numeric_test.json). No rule was changed after seeing results.
 - 2026-12-08: LightGBM sensitivity runs evaluated on the test rows once (results/lgbm_numeric_sensitivity.json). Shared helpers moved to src/scripts/common_numeric.py; checked to reproduce steps 04 and 05 exactly.
 - 2026-12-08: LightGBM feature reduction: top 10 kept (CV 0.9505, equal to full 25); evaluated on the test rows once (results/lgbm_numeric_reduction.json).
+- 2026-12-08: XGBoost steps 04-07 run with the same rules (src/scripts/xgb_model.py); each test evaluation opened once (results/xgb_numeric_*.json).

@@ -1,0 +1,720 @@
+{
+  "model": "XGBoost",
+  "features": [
+    "arp.opcode",
+    "arp.hw.size",
+    "http.content_length",
+    "http.response",
+    "tcp.ack",
+    "tcp.connection.fin",
+    "tcp.connection.rst",
+    "tcp.connection.syn",
+    "tcp.connection.synack",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "tcp.len",
+    "udp.time_delta",
+    "dns.qry.name",
+    "dns.qry.qu",
+    "dns.retransmission",
+    "dns.retransmit_request",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflags",
+    "mqtt.hdrflags",
+    "mqtt.len",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.topic_len",
+    "mqtt.ver"
+  ],
+  "n_train": 23463,
+  "seed": 42,
+  "fixed_params": {
+    "random_state": 42,
+    "n_jobs": 1,
+    "tree_method": "hist",
+    "max_bin": 255,
+    "min_child_weight": 1,
+    "eval_metric": "logloss"
+  },
+  "grid": {
+    "max_depth": [
+      3,
+      4,
+      5
+    ],
+    "n_estimators": [
+      100,
+      200,
+      400
+    ],
+    "learning_rate": [
+      0.05,
+      0.1
+    ],
+    "balanced": [
+      false,
+      true
+    ]
+  },
+  "folds": "StratifiedKFold(5, shuffle=True, random_state=42)",
+  "runs": [
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.93905,
+        0.94523,
+        0.947,
+        0.94059,
+        0.94057
+      ],
+      "mean_bal_acc": 0.94249,
+      "std_bal_acc": 0.00307
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.9439,
+        0.9551,
+        0.95334,
+        0.94469,
+        0.94575
+      ],
+      "mean_bal_acc": 0.94855,
+      "std_bal_acc": 0.0047
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94423,
+        0.95141,
+        0.95141,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94723,
+      "std_bal_acc": 0.00343
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94478,
+        0.96028,
+        0.9537,
+        0.94698,
+        0.94523
+      ],
+      "mean_bal_acc": 0.95019,
+      "std_bal_acc": 0.00597
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94423,
+        0.95406,
+        0.9523,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94794,
+      "std_bal_acc": 0.00433
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94454,
+        0.9604,
+        0.95358,
+        0.94698,
+        0.94599
+      ],
+      "mean_bal_acc": 0.9503,
+      "std_bal_acc": 0.00593
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94523,
+        0.95912,
+        0.9523,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94915,
+      "std_bal_acc": 0.00578
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94546,
+        0.96104,
+        0.95398,
+        0.94963,
+        0.9484
+      ],
+      "mean_bal_acc": 0.9517,
+      "std_bal_acc": 0.00542,
+      "model_bytes": 214336
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94499,
+        0.95912,
+        0.9523,
+        0.94501,
+        0.94322
+      ],
+      "mean_bal_acc": 0.94893,
+      "std_bal_acc": 0.00598
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94546,
+        0.96104,
+        0.95422,
+        0.95052,
+        0.9484
+      ],
+      "mean_bal_acc": 0.95193,
+      "std_bal_acc": 0.00538,
+      "model_bytes": 416268
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95912,
+        0.9523,
+        0.94578,
+        0.94322
+      ],
+      "mean_bal_acc": 0.9491,
+      "std_bal_acc": 0.00587
+    },
+    {
+      "setting": {
+        "max_depth": 3,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94388,
+        0.95923,
+        0.95287,
+        0.94648,
+        0.94681
+      ],
+      "mean_bal_acc": 0.94985,
+      "std_bal_acc": 0.00554
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95406,
+        0.9523,
+        0.94501,
+        0.94234
+      ],
+      "mean_bal_acc": 0.94776,
+      "std_bal_acc": 0.00457
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94405,
+        0.9604,
+        0.95346,
+        0.94658,
+        0.94587
+      ],
+      "mean_bal_acc": 0.95007,
+      "std_bal_acc": 0.00607
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95936,
+        0.9523,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94918,
+      "std_bal_acc": 0.00588
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.9457,
+        0.96052,
+        0.95474,
+        0.94786,
+        0.94928
+      ],
+      "mean_bal_acc": 0.95162,
+      "std_bal_acc": 0.00536,
+      "model_bytes": 137696
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95936,
+        0.9523,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94918,
+      "std_bal_acc": 0.00588
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.9457,
+        0.96052,
+        0.95474,
+        0.94786,
+        0.94928
+      ],
+      "mean_bal_acc": 0.95162,
+      "std_bal_acc": 0.00536,
+      "model_bytes": 265525
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95912,
+        0.95318,
+        0.94578,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94946,
+      "std_bal_acc": 0.0058
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94509,
+        0.96092,
+        0.95545,
+        0.94528,
+        0.94738
+      ],
+      "mean_bal_acc": 0.95083,
+      "std_bal_acc": 0.00631
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94499,
+        0.95912,
+        0.9523,
+        0.94501,
+        0.9441
+      ],
+      "mean_bal_acc": 0.9491,
+      "std_bal_acc": 0.00582
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94445,
+        0.96068,
+        0.9563,
+        0.94564,
+        0.94767
+      ],
+      "mean_bal_acc": 0.95095,
+      "std_bal_acc": 0.00639
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94499,
+        0.95912,
+        0.95306,
+        0.94489,
+        0.94499
+      ],
+      "mean_bal_acc": 0.94941,
+      "std_bal_acc": 0.00578
+    },
+    {
+      "setting": {
+        "max_depth": 4,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94432,
+        0.95881,
+        0.9496,
+        0.94002,
+        0.94575
+      ],
+      "mean_bal_acc": 0.9477,
+      "std_bal_acc": 0.00635
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94423,
+        0.95936,
+        0.95218,
+        0.94324,
+        0.94057
+      ],
+      "mean_bal_acc": 0.94792,
+      "std_bal_acc": 0.00691
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94414,
+        0.96052,
+        0.95358,
+        0.9477,
+        0.94511
+      ],
+      "mean_bal_acc": 0.95021,
+      "std_bal_acc": 0.00611
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94523,
+        0.95936,
+        0.9523,
+        0.94489,
+        0.94398
+      ],
+      "mean_bal_acc": 0.94915,
+      "std_bal_acc": 0.00591
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94594,
+        0.96104,
+        0.95675,
+        0.9485,
+        0.94904
+      ],
+      "mean_bal_acc": 0.95226,
+      "std_bal_acc": 0.00569,
+      "model_bytes": 162857
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94523,
+        0.95936,
+        0.9523,
+        0.94489,
+        0.94398
+      ],
+      "mean_bal_acc": 0.94915,
+      "std_bal_acc": 0.00591
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94558,
+        0.96104,
+        0.95675,
+        0.94826,
+        0.94864
+      ],
+      "mean_bal_acc": 0.95206,
+      "std_bal_acc": 0.00585,
+      "model_bytes": 314962
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95924,
+        0.95306,
+        0.94578,
+        0.94398
+      ],
+      "mean_bal_acc": 0.94943,
+      "std_bal_acc": 0.00585
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94461,
+        0.95951,
+        0.95254,
+        0.94548,
+        0.94541
+      ],
+      "mean_bal_acc": 0.94951,
+      "std_bal_acc": 0.00577
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94511,
+        0.95924,
+        0.95306,
+        0.94578,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94946,
+      "std_bal_acc": 0.00583
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94457,
+        0.9616,
+        0.95254,
+        0.94418,
+        0.94629
+      ],
+      "mean_bal_acc": 0.94984,
+      "std_bal_acc": 0.0066
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": false
+      },
+      "fold_bal_acc": [
+        0.94499,
+        0.95912,
+        0.95294,
+        0.9459,
+        0.9441
+      ],
+      "mean_bal_acc": 0.94941,
+      "std_bal_acc": 0.00578
+    },
+    {
+      "setting": {
+        "max_depth": 5,
+        "n_estimators": 400,
+        "learning_rate": 0.1,
+        "balanced": true
+      },
+      "fold_bal_acc": [
+        0.94463,
+        0.95809,
+        0.94806,
+        0.94103,
+        0.94466
+      ],
+      "mean_bal_acc": 0.94729,
+      "std_bal_acc": 0.00584
+    }
+  ],
+  "best_mean_bal_acc": 0.95226,
+  "n_tied": 6,
+  "chosen": {
+    "max_depth": 4,
+    "n_estimators": 100,
+    "learning_rate": 0.1,
+    "balanced": true
+  },
+  "chosen_index": 15,
+  "cut_rule": "highest recall with FPR <= 0.05",
+  "cut": 0.6554779410362244,
+  "oof_at_cut": {
+    "cut": 0.655478,
+    "tn": 2689,
+    "fp": 140,
+    "fn": 2050,
+    "tp": 18584,
+    "fpr": 0.04949,
+    "attack_recall": 0.90065,
+    "bal_acc": 0.92558
+  },
+  "oof_at_0.5": {
+    "cut": 0.5,
+    "tn": 2562,
+    "fp": 267,
+    "fn": 49,
+    "tp": 20585,
+    "fpr": 0.09438,
+    "attack_recall": 0.99763,
+    "bal_acc": 0.95162
+  },
+  "final_fit_seconds": 0.11,
+  "final_model_bytes": 137643,
+  "versions": {
+    "xgboost": "3.4.1",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "XGBoost",
+  "k": 10,
+  "features": [
+    "tcp.len",
+    "tcp.ack",
+    "tcp.flags",
+    "http.content_length",
+    "tcp.connection.syn",
+    "udp.time_delta",
+    "dns.qry.name",
+    "arp.opcode",
+    "http.response",
+    "tcp.connection.fin"
+  ],
+  "cut": 0.6563636064529419
+}
