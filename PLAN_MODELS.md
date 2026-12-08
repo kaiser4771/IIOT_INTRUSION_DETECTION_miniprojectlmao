@@ -109,3 +109,5 @@ Each model ranks its own columns. Teammate C receives each final model, its colu
 ## Change log
 
 - 2026-12-08: Plan written before any training. XGBoost added as a second model at B's request; LightGBM done first.
+- 2026-12-08: Teammate A approved this plan before the test set was opened.
+- 2026-12-08: LightGBM full model evaluated on the test rows once (results/lgbm_numeric_test.json). No rule was changed after seeing results.
