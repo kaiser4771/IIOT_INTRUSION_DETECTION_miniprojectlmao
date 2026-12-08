@@ -1,0 +1,17 @@
+{
+  "model": "LightGBM",
+  "k": 10,
+  "features": [
+    "tcp.len",
+    "tcp.ack",
+    "tcp.flags.ack",
+    "tcp.connection.syn",
+    "http.content_length",
+    "udp.time_delta",
+    "tcp.flags",
+    "dns.qry.name",
+    "http.response",
+    "tcp.connection.fin"
+  ],
+  "cut": 0.6529551532274345
+}
