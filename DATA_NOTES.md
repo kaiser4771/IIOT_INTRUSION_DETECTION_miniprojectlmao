@@ -240,8 +240,10 @@ Only 6 distinct patterns in the columns we keep, with or without text. Per-type 
 | 5 | MITM | Report with and without | [provisional] |
 | 6 | Target false-positive rate | Value to agree with supervisor | [pending] |
 | 7 | DNN file | Ignore, or examine later | [pending] |
+| 8 | Target operating point | **[proposed]** | Floor: balanced accuracy above 0.950. Primary: FPR at or below 0.05 (60 false alarms among 1,213 normal test rows) with attack recall at least 0.99. Stretch: FPR at or below 0.02. Accuracy, precision and F1 reported with the 0.879 baseline beside them, plus precision at 10%, 1% and 0.1% attack prevalence. Fixed before any model result |
 
 Rules that stay fixed: decide before looking at model results; every reported number comes from a saved run; the test set is used once per finished model.
+
 
 ## 10. Not verified
 
