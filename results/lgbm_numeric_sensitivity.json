@@ -1,0 +1,1400 @@
+{
+  "model": "LightGBM",
+  "fixed_params": {
+    "random_state": 42,
+    "n_jobs": 1,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbose": -1,
+    "min_child_samples": 20,
+    "max_bin": 255,
+    "max_depth": -1
+  },
+  "grid": {
+    "num_leaves": [
+      7,
+      15,
+      31
+    ],
+    "n_estimators": [
+      100,
+      200,
+      400
+    ],
+    "learning_rate": [
+      0.05,
+      0.1
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "no_tcplen": {
+    "features": [
+      "arp.opcode",
+      "arp.hw.size",
+      "http.content_length",
+      "http.response",
+      "tcp.ack",
+      "tcp.connection.fin",
+      "tcp.connection.rst",
+      "tcp.connection.syn",
+      "tcp.connection.synack",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "udp.time_delta",
+      "dns.qry.name",
+      "dns.qry.qu",
+      "dns.retransmission",
+      "dns.retransmit_request",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "mqtt.msgtype",
+      "mqtt.proto_len",
+      "mqtt.topic_len",
+      "mqtt.ver"
+    ],
+    "runs": [
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.75771,
+          0.75871,
+          0.74723,
+          0.76006,
+          0.76843
+        ],
+        "mean_bal_acc": 0.75843,
+        "std_bal_acc": 0.00676
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89832,
+          0.91224,
+          0.91157,
+          0.90596,
+          0.90132
+        ],
+        "mean_bal_acc": 0.90588,
+        "std_bal_acc": 0.00549,
+        "model_bytes": 96164
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.75771,
+          0.76401,
+          0.74799,
+          0.76094,
+          0.77413
+        ],
+        "mean_bal_acc": 0.76096,
+        "std_bal_acc": 0.0085
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90204,
+          0.90904,
+          0.9102,
+          0.90657,
+          0.90203
+        ],
+        "mean_bal_acc": 0.90598,
+        "std_bal_acc": 0.00343,
+        "model_bytes": 95620
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.75771,
+          0.76401,
+          0.74799,
+          0.76094,
+          0.77413
+        ],
+        "mean_bal_acc": 0.76096,
+        "std_bal_acc": 0.0085
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90244,
+          0.90904,
+          0.91126,
+          0.90681,
+          0.90203
+        ],
+        "mean_bal_acc": 0.90632,
+        "std_bal_acc": 0.00362,
+        "model_bytes": 186996
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.7685,
+          0.78231,
+          0.75425,
+          0.76986,
+          0.7887
+        ],
+        "mean_bal_acc": 0.77272,
+        "std_bal_acc": 0.01195
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90076,
+          0.91086,
+          0.90831,
+          0.90491,
+          0.90163
+        ],
+        "mean_bal_acc": 0.90529,
+        "std_bal_acc": 0.00385
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.7685,
+          0.78291,
+          0.75489,
+          0.77163,
+          0.7887
+        ],
+        "mean_bal_acc": 0.77333,
+        "std_bal_acc": 0.01178
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90125,
+          0.91098,
+          0.90932,
+          0.90491,
+          0.90151
+        ],
+        "mean_bal_acc": 0.90559,
+        "std_bal_acc": 0.00397,
+        "model_bytes": 367732
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76902,
+          0.78319,
+          0.75605,
+          0.77151,
+          0.7887
+        ],
+        "mean_bal_acc": 0.77369,
+        "std_bal_acc": 0.01143
+      },
+      {
+        "setting": {
+          "num_leaves": 7,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90173,
+          0.91119,
+          0.9066,
+          0.90467,
+          0.90184
+        ],
+        "mean_bal_acc": 0.9052,
+        "std_bal_acc": 0.00351
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.75771,
+          0.76401,
+          0.74799,
+          0.76094,
+          0.77236
+        ],
+        "mean_bal_acc": 0.7606,
+        "std_bal_acc": 0.00797
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90232,
+          0.90925,
+          0.9111,
+          0.90439,
+          0.90078
+        ],
+        "mean_bal_acc": 0.90557,
+        "std_bal_acc": 0.00398,
+        "model_bytes": 180820
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.7685,
+          0.78291,
+          0.75425,
+          0.76986,
+          0.78617
+        ],
+        "mean_bal_acc": 0.77234,
+        "std_bal_acc": 0.01141
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90173,
+          0.90937,
+          0.90965,
+          0.90479,
+          0.90026
+        ],
+        "mean_bal_acc": 0.90516,
+        "std_bal_acc": 0.00384
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76826,
+          0.78154,
+          0.75605,
+          0.76986,
+          0.78617
+        ],
+        "mean_bal_acc": 0.77238,
+        "std_bal_acc": 0.01062
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90249,
+          0.91074,
+          0.90992,
+          0.9039,
+          0.90099
+        ],
+        "mean_bal_acc": 0.90561,
+        "std_bal_acc": 0.00397,
+        "model_bytes": 356452
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76954,
+          0.78283,
+          0.75605,
+          0.77163,
+          0.7887
+        ],
+        "mean_bal_acc": 0.77375,
+        "std_bal_acc": 0.01133
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89856,
+          0.91083,
+          0.9062,
+          0.90403,
+          0.90035
+        ],
+        "mean_bal_acc": 0.90399,
+        "std_bal_acc": 0.00434
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.77042,
+          0.78194,
+          0.75605,
+          0.77163,
+          0.7887
+        ],
+        "mean_bal_acc": 0.77375,
+        "std_bal_acc": 0.01113
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90182,
+          0.91083,
+          0.90583,
+          0.9039,
+          0.90184
+        ],
+        "mean_bal_acc": 0.90484,
+        "std_bal_acc": 0.00334
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76942,
+          0.78258,
+          0.75581,
+          0.77228,
+          0.78858
+        ],
+        "mean_bal_acc": 0.77373,
+        "std_bal_acc": 0.01132
+      },
+      {
+        "setting": {
+          "num_leaves": 15,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89856,
+          0.90967,
+          0.90304,
+          0.90479,
+          0.90043
+        ],
+        "mean_bal_acc": 0.9033,
+        "std_bal_acc": 0.00383
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.7685,
+          0.78203,
+          0.75605,
+          0.76898,
+          0.77858
+        ],
+        "mean_bal_acc": 0.77083,
+        "std_bal_acc": 0.00909
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90204,
+          0.91086,
+          0.90925,
+          0.90483,
+          0.90208
+        ],
+        "mean_bal_acc": 0.90581,
+        "std_bal_acc": 0.00364,
+        "model_bytes": 348820
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76954,
+          0.78258,
+          0.75605,
+          0.77163,
+          0.78693
+        ],
+        "mean_bal_acc": 0.77335,
+        "std_bal_acc": 0.01083
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90021,
+          0.91071,
+          0.90497,
+          0.90467,
+          0.90171
+        ],
+        "mean_bal_acc": 0.90445,
+        "std_bal_acc": 0.0036
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.77067,
+          0.78182,
+          0.75605,
+          0.77163,
+          0.78693
+        ],
+        "mean_bal_acc": 0.77342,
+        "std_bal_acc": 0.01064
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.90109,
+          0.91034,
+          0.90509,
+          0.90467,
+          0.90123
+        ],
+        "mean_bal_acc": 0.90448,
+        "std_bal_acc": 0.00337
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76942,
+          0.78146,
+          0.75581,
+          0.7724,
+          0.78681
+        ],
+        "mean_bal_acc": 0.77318,
+        "std_bal_acc": 0.01069
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 200,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89768,
+          0.90802,
+          0.90316,
+          0.90479,
+          0.89879
+        ],
+        "mean_bal_acc": 0.90249,
+        "std_bal_acc": 0.00383
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.7703,
+          0.7817,
+          0.75581,
+          0.7724,
+          0.78681
+        ],
+        "mean_bal_acc": 0.7734,
+        "std_bal_acc": 0.01067
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89768,
+          0.90967,
+          0.90316,
+          0.90479,
+          0.89879
+        ],
+        "mean_bal_acc": 0.90282,
+        "std_bal_acc": 0.00433
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": null
+        },
+        "fold_bal_acc": [
+          0.76942,
+          0.78146,
+          0.75581,
+          0.7724,
+          0.78657
+        ],
+        "mean_bal_acc": 0.77313,
+        "std_bal_acc": 0.01062
+      },
+      {
+        "setting": {
+          "num_leaves": 31,
+          "n_estimators": 400,
+          "learning_rate": 0.1,
+          "class_weight": "balanced"
+        },
+        "fold_bal_acc": [
+          0.89768,
+          0.90802,
+          0.90316,
+          0.90479,
+          0.89879
+        ],
+        "mean_bal_acc": 0.90249,
+        "std_bal_acc": 0.00383
+      }
+    ],
+    "best_mean_bal_acc": 0.90632,
+    "n_tied": 7,
+    "chosen": {
+      "num_leaves": 7,
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "class_weight": "balanced"
+    },
+    "chosen_index": 3,
+    "cut": 0.37048611950039334,
+    "cut_rule": "highest recall with FPR <= 0.05",
+    "oof_at_cut": {
+      "cut": 0.370486,
+      "tn": 2688,
+      "fp": 141,
+      "fn": 3061,
+      "tp": 17573,
+      "fpr": 0.04984,
+      "attack_recall": 0.85165,
+      "bal_acc": 0.90091
+    },
+    "oof_at_0.5": {
+      "cut": 0.5,
+      "tn": 2764,
+      "fp": 65,
+      "fn": 3406,
+      "tp": 17228,
+      "fpr": 0.02298,
+      "attack_recall": 0.83493,
+      "bal_acc": 0.90598
+    },
+    "model_file": "results/models/lgbm_numeric_no_tcplen.joblib",
+    "model_bytes": 95620,
+    "test": {
+      "at_cut": {
+        "cut": 0.370486,
+        "n": 10056,
+        "normal": 1213,
+        "attack": 8843,
+        "tn": 1166,
+        "fp": 47,
+        "fn": 1409,
+        "tp": 7434,
+        "fpr": 0.03875,
+        "fpr_95ci": [
+          0.02926,
+          0.05114
+        ],
+        "normal_recall": 0.96125,
+        "attack_recall": 0.84066,
+        "attack_recall_95ci": [
+          0.83289,
+          0.84815
+        ],
+        "precision": 0.99372,
+        "f1": 0.91081,
+        "bal_acc": 0.90096,
+        "accuracy": 0.85521,
+        "accuracy_always_attack": 0.87938,
+        "precision_at_prevalence": {
+          "0.1": 0.70681,
+          "0.01": 0.17976,
+          "0.001": 0.02126
+        },
+        "per_type": {
+          "Backdoor": {
+            "n": 1332,
+            "recall": 0.66066,
+            "reliable": true
+          },
+          "DDoS_HTTP": {
+            "n": 359,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "DDoS_ICMP": {
+            "n": 1,
+            "recall": 1.0,
+            "reliable": false
+          },
+          "DDoS_TCP": {
+            "n": 1757,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "DDoS_UDP": {
+            "n": 405,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "MITM": {
+            "n": 37,
+            "recall": 1.0,
+            "reliable": false
+          },
+          "Normal": {
+            "n": 1213,
+            "recall": 0.96125,
+            "reliable": true
+          },
+          "Password": {
+            "n": 13,
+            "recall": 1.0,
+            "reliable": false
+          },
+          "Port_Scanning": {
+            "n": 1324,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "Ransomware": {
+            "n": 1247,
+            "recall": 0.2903,
+            "reliable": true
+          },
+          "SQL_injection": {
+            "n": 183,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "Uploading": {
+            "n": 35,
+            "recall": 0.25714,
+            "reliable": false
+          },
+          "Vulnerability_scanner": {
+            "n": 2104,
+            "recall": 0.97814,
+            "reliable": true
+          },
+          "XSS": {
+            "n": 46,
+            "recall": 1.0,
+            "reliable": false
+          }
+        }
+      },
+      "at_0.5": {
+        "cut": 0.5,
+        "n": 10056,
+        "normal": 1213,
+        "attack": 8843,
+        "tn": 1184,
+        "fp": 29,
+        "fn": 1494,
+        "tp": 7349,
+        "fpr": 0.02391,
+        "fpr_95ci": [
+          0.0167,
+          0.03412
+        ],
+        "normal_recall": 0.97609,
+        "attack_recall": 0.83105,
+        "attack_recall_95ci": [
+          0.8231,
+          0.83872
+        ],
+        "precision": 0.99607,
+        "f1": 0.90611,
+        "bal_acc": 0.90357,
+        "accuracy": 0.84855,
+        "accuracy_always_attack": 0.87938,
+        "precision_at_prevalence": {
+          "0.1": 0.79434,
+          "0.01": 0.25987,
+          "0.001": 0.03363
+        },
+        "per_type": {
+          "Backdoor": {
+            "n": 1332,
+            "recall": 0.6479,
+            "reliable": true
+          },
+          "DDoS_HTTP": {
+            "n": 359,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "DDoS_ICMP": {
+            "n": 1,
+            "recall": 0.0,
+            "reliable": false
+          },
+          "DDoS_TCP": {
+            "n": 1757,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "DDoS_UDP": {
+            "n": 405,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "MITM": {
+            "n": 37,
+            "recall": 0.97297,
+            "reliable": false
+          },
+          "Normal": {
+            "n": 1213,
+            "recall": 0.97609,
+            "reliable": true
+          },
+          "Password": {
+            "n": 13,
+            "recall": 1.0,
+            "reliable": false
+          },
+          "Port_Scanning": {
+            "n": 1324,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "Ransomware": {
+            "n": 1247,
+            "recall": 0.27666,
+            "reliable": true
+          },
+          "SQL_injection": {
+            "n": 183,
+            "recall": 1.0,
+            "reliable": true
+          },
+          "Uploading": {
+            "n": 35,
+            "recall": 0.17143,
+            "reliable": false
+          },
+          "Vulnerability_scanner": {
+            "n": 2104,
+            "recall": 0.95817,
+            "reliable": true
+          },
+          "XSS": {
+            "n": 46,
+            "recall": 0.91304,
+            "reliable": false
+          }
+        }
+      }
+    }
+  },
+  "no_mitm": {
+    "features": [
+      "arp.opcode",
+      "arp.hw.size",
+      "http.content_length",
+      "http.response",
+      "tcp.ack",
+      "tcp.connection.fin",
+      "tcp.connection.rst",
+      "tcp.connection.syn",
+      "tcp.connection.synack",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "tcp.len",
+      "udp.time_delta",
+      "dns.qry.name",
+      "dns.qry.qu",
+      "dns.retransmission",
+      "dns.retransmit_request",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "mqtt.msgtype",
+      "mqtt.proto_len",
+      "mqtt.topic_len",
+      "mqtt.ver"
+    ],
+    "setting": {
+      "num_leaves": 15,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "class_weight": "balanced"
+    },
+    "n_train": 23385,
+    "fold_bal_acc": [
+      0.94983,
+      0.94892,
+      0.95574,
+      0.9499,
+      0.94995
+    ],
+    "mean_bal_acc": 0.95087,
+    "cut": 0.6521333505084694,
+    "cut_rule": "highest recall with FPR <= 0.05",
+    "oof_at_cut": {
+      "cut": 0.652133,
+      "tn": 2689,
+      "fp": 140,
+      "fn": 1946,
+      "tp": 18610,
+      "fpr": 0.04949,
+      "attack_recall": 0.90533,
+      "bal_acc": 0.92792
+    },
+    "oof_at_0.5": {
+      "cut": 0.5,
+      "tn": 2559,
+      "fp": 270,
+      "fn": 58,
+      "tp": 20498,
+      "fpr": 0.09544,
+      "attack_recall": 0.99718,
+      "bal_acc": 0.95087
+    },
+    "model_file": "results/models/lgbm_numeric_no_mitm.joblib",
+    "test": {
+      "all_rows": {
+        "at_cut": {
+          "cut": 0.652133,
+          "n": 10056,
+          "normal": 1213,
+          "attack": 8843,
+          "tn": 1160,
+          "fp": 53,
+          "fn": 1024,
+          "tp": 7819,
+          "fpr": 0.04369,
+          "fpr_95ci": [
+            0.03356,
+            0.05671
+          ],
+          "normal_recall": 0.95631,
+          "attack_recall": 0.8842,
+          "attack_recall_95ci": [
+            0.87737,
+            0.89071
+          ],
+          "precision": 0.99327,
+          "f1": 0.93557,
+          "bal_acc": 0.92025,
+          "accuracy": 0.8929,
+          "accuracy_always_attack": 0.87938,
+          "precision_at_prevalence": {
+            "0.1": 0.69217,
+            "0.01": 0.16972,
+            "0.001": 0.01985
+          },
+          "per_type": {
+            "Backdoor": {
+              "n": 1332,
+              "recall": 0.7545,
+              "reliable": true
+            },
+            "DDoS_HTTP": {
+              "n": 359,
+              "recall": 0.90529,
+              "reliable": true
+            },
+            "DDoS_ICMP": {
+              "n": 1,
+              "recall": 0.0,
+              "reliable": false
+            },
+            "DDoS_TCP": {
+              "n": 1757,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "DDoS_UDP": {
+              "n": 405,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "MITM": {
+              "n": 37,
+              "recall": 0.97297,
+              "reliable": false
+            },
+            "Normal": {
+              "n": 1213,
+              "recall": 0.95631,
+              "reliable": true
+            },
+            "Password": {
+              "n": 13,
+              "recall": 0.76923,
+              "reliable": false
+            },
+            "Port_Scanning": {
+              "n": 1324,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Ransomware": {
+              "n": 1247,
+              "recall": 0.50762,
+              "reliable": true
+            },
+            "SQL_injection": {
+              "n": 183,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Uploading": {
+              "n": 35,
+              "recall": 0.74286,
+              "reliable": false
+            },
+            "Vulnerability_scanner": {
+              "n": 2104,
+              "recall": 0.98527,
+              "reliable": true
+            },
+            "XSS": {
+              "n": 46,
+              "recall": 0.91304,
+              "reliable": false
+            }
+          }
+        },
+        "at_0.5": {
+          "cut": 0.5,
+          "n": 10056,
+          "normal": 1213,
+          "attack": 8843,
+          "tn": 1082,
+          "fp": 131,
+          "fn": 30,
+          "tp": 8813,
+          "fpr": 0.108,
+          "fpr_95ci": [
+            0.09175,
+            0.12672
+          ],
+          "normal_recall": 0.892,
+          "attack_recall": 0.99661,
+          "attack_recall_95ci": [
+            0.99516,
+            0.99762
+          ],
+          "precision": 0.98535,
+          "f1": 0.99095,
+          "bal_acc": 0.94431,
+          "accuracy": 0.98399,
+          "accuracy_always_attack": 0.87938,
+          "precision_at_prevalence": {
+            "0.1": 0.50626,
+            "0.01": 0.08527,
+            "0.001": 0.00915
+          },
+          "per_type": {
+            "Backdoor": {
+              "n": 1332,
+              "recall": 0.98649,
+              "reliable": true
+            },
+            "DDoS_HTTP": {
+              "n": 359,
+              "recall": 0.99721,
+              "reliable": true
+            },
+            "DDoS_ICMP": {
+              "n": 1,
+              "recall": 0.0,
+              "reliable": false
+            },
+            "DDoS_TCP": {
+              "n": 1757,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "DDoS_UDP": {
+              "n": 405,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "MITM": {
+              "n": 37,
+              "recall": 0.97297,
+              "reliable": false
+            },
+            "Normal": {
+              "n": 1213,
+              "recall": 0.892,
+              "reliable": true
+            },
+            "Password": {
+              "n": 13,
+              "recall": 1.0,
+              "reliable": false
+            },
+            "Port_Scanning": {
+              "n": 1324,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Ransomware": {
+              "n": 1247,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "SQL_injection": {
+              "n": 183,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Uploading": {
+              "n": 35,
+              "recall": 0.88571,
+              "reliable": false
+            },
+            "Vulnerability_scanner": {
+              "n": 2104,
+              "recall": 0.99762,
+              "reliable": true
+            },
+            "XSS": {
+              "n": 46,
+              "recall": 1.0,
+              "reliable": false
+            }
+          }
+        }
+      },
+      "without_mitm": {
+        "at_cut": {
+          "cut": 0.652133,
+          "n": 10019,
+          "normal": 1213,
+          "attack": 8806,
+          "tn": 1160,
+          "fp": 53,
+          "fn": 1023,
+          "tp": 7783,
+          "fpr": 0.04369,
+          "fpr_95ci": [
+            0.03356,
+            0.05671
+          ],
+          "normal_recall": 0.95631,
+          "attack_recall": 0.88383,
+          "attack_recall_95ci": [
+            0.87697,
+            0.89036
+          ],
+          "precision": 0.99324,
+          "f1": 0.93534,
+          "bal_acc": 0.92007,
+          "accuracy": 0.8926,
+          "accuracy_always_attack": 0.87893,
+          "precision_at_prevalence": {
+            "0.1": 0.69208,
+            "0.01": 0.16966,
+            "0.001": 0.01985
+          },
+          "per_type": {
+            "Backdoor": {
+              "n": 1332,
+              "recall": 0.7545,
+              "reliable": true
+            },
+            "DDoS_HTTP": {
+              "n": 359,
+              "recall": 0.90529,
+              "reliable": true
+            },
+            "DDoS_ICMP": {
+              "n": 1,
+              "recall": 0.0,
+              "reliable": false
+            },
+            "DDoS_TCP": {
+              "n": 1757,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "DDoS_UDP": {
+              "n": 405,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Normal": {
+              "n": 1213,
+              "recall": 0.95631,
+              "reliable": true
+            },
+            "Password": {
+              "n": 13,
+              "recall": 0.76923,
+              "reliable": false
+            },
+            "Port_Scanning": {
+              "n": 1324,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Ransomware": {
+              "n": 1247,
+              "recall": 0.50762,
+              "reliable": true
+            },
+            "SQL_injection": {
+              "n": 183,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Uploading": {
+              "n": 35,
+              "recall": 0.74286,
+              "reliable": false
+            },
+            "Vulnerability_scanner": {
+              "n": 2104,
+              "recall": 0.98527,
+              "reliable": true
+            },
+            "XSS": {
+              "n": 46,
+              "recall": 0.91304,
+              "reliable": false
+            }
+          }
+        },
+        "at_0.5": {
+          "cut": 0.5,
+          "n": 10019,
+          "normal": 1213,
+          "attack": 8806,
+          "tn": 1082,
+          "fp": 131,
+          "fn": 29,
+          "tp": 8777,
+          "fpr": 0.108,
+          "fpr_95ci": [
+            0.09175,
+            0.12672
+          ],
+          "normal_recall": 0.892,
+          "attack_recall": 0.99671,
+          "attack_recall_95ci": [
+            0.99527,
+            0.99771
+          ],
+          "precision": 0.98529,
+          "f1": 0.99097,
+          "bal_acc": 0.94436,
+          "accuracy": 0.98403,
+          "accuracy_always_attack": 0.87893,
+          "precision_at_prevalence": {
+            "0.1": 0.50628,
+            "0.01": 0.08527,
+            "0.001": 0.00915
+          },
+          "per_type": {
+            "Backdoor": {
+              "n": 1332,
+              "recall": 0.98649,
+              "reliable": true
+            },
+            "DDoS_HTTP": {
+              "n": 359,
+              "recall": 0.99721,
+              "reliable": true
+            },
+            "DDoS_ICMP": {
+              "n": 1,
+              "recall": 0.0,
+              "reliable": false
+            },
+            "DDoS_TCP": {
+              "n": 1757,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "DDoS_UDP": {
+              "n": 405,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Normal": {
+              "n": 1213,
+              "recall": 0.892,
+              "reliable": true
+            },
+            "Password": {
+              "n": 13,
+              "recall": 1.0,
+              "reliable": false
+            },
+            "Port_Scanning": {
+              "n": 1324,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Ransomware": {
+              "n": 1247,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "SQL_injection": {
+              "n": 183,
+              "recall": 1.0,
+              "reliable": true
+            },
+            "Uploading": {
+              "n": 35,
+              "recall": 0.88571,
+              "reliable": false
+            },
+            "Vulnerability_scanner": {
+              "n": 2104,
+              "recall": 0.99762,
+              "reliable": true
+            },
+            "XSS": {
+              "n": 46,
+              "recall": 1.0,
+              "reliable": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "opened_utc": "2026-12-08T08:26:08+00:00",
+  "total_seconds": 31.2
+}
