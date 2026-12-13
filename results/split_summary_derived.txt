@@ -1,0 +1,33 @@
+Split B (derived): feature set = 25 numeric columns of A + 7 derived = 32
+Rows read: 157800   duplicates removed (features + label): 124191   rows remaining: 33609
+Normal rows: 4042 (split A: 4042)   attack rows: 29567 (split A: 29477)
+Feature patterns that still appear with BOTH labels: 18 (36 rows)
+Identical feature vectors in both train and test (only possible with conflicting labels): 9
+
+Rows per attack type:
+                         raw  dups_removed  kept  train  test
+Attack_type                                                  
+Backdoor               10195          5672  4523   3179  1344
+DDoS_HTTP              10561          9407  1154    790   364
+DDoS_ICMP              14090         14089     1      1     0
+DDoS_TCP               10247          4237  6010   4251  1759
+DDoS_UDP               14498         13096  1402    994   408
+Fingerprinting          1001          1001     0      0     0
+MITM                    1214          1099   115     78    37
+Normal                 24301         20259  4042   2829  1213
+Password                9989          9953    36     29     7
+Port_Scanning          10071          5675  4396   3067  1329
+Ransomware             10925          6849  4076   2829  1247
+SQL_injection          10311          9708   603    414   189
+Uploading              10269         10154   115     80    35
+Vulnerability_scanner  10076          3060  7016   4908  2108
+XSS                    10052          9932   120     77    43
+
+WARNING: fewer than 2 rows left after de-duplication (cannot be reported per type): DDoS_ICMP, Fingerprinting
+WARNING: fewer than 100 test rows, per-type results unreliable: DDoS_ICMP, Fingerprinting, MITM, Password, Uploading, XSS
+
+Train rows: 23526  Test rows: 10083  (test share 30%, seed 42)
+Attack share  train: 88.0%   test: 88.0%   (= accuracy of always guessing 'attack')
+Normal rows in test: 1213  (false-positive rate resolution is 1 / this number; split A: 1213)
+
+Saved to results/: train_split_derived.npy, test_split_derived.npy, kept_columns_derived.json, split_derived.json, split_summary_derived.txt

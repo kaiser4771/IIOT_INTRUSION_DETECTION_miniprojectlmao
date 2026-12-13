@@ -343,6 +343,7 @@ A later feature set B gets its own name (for example `derived`) and its own spli
 ## Change log (continued)
 
 - 2026-12-15: Added section 14 (split B `derived`: decision, rules, text-column inspection, payload check). Updated section 9 rows 1, 4, 6 and 8, and marked the Option B proposal in 13.9 as overruled. No change to split A, its files or the tag `split-numeric-v1`.
+- 2026-12-15 (later): Split B built and frozen (section 14.9). Records that 14.7's prediction of many extra attack rows was wrong (only 90 extra), and that the fresh split of 14.2 was kept after a paired split was offered. Files: `*_derived.*` in `results/`, notebooks `02b_inspect_text.ipynb` and `02_split_derived.ipynb`.
 
 - [fill in date]: Added section 12 (numeric-only split results). Stratification changed from type to label after `DDoS_ICMP` was left with 1 row. Split files are named `train_split_numeric.npy`, `test_split_numeric.npy` and so on.
 
@@ -488,3 +489,38 @@ Written 2026-12-15, before any split B code or result exists. Source of the numb
 - Whether the HTTP features survive B's feature reduction.
 - The cost of extracting the HTTP features.
 - Whether the supervisor's wording changes row 8 in any way. A must add the wording to row 6.
+
+
+### 14.9 Split B built and frozen **[observed]**, 2026-12-15
+Source: notebook `src/notebooks/02_split_derived.ipynb` (Cells 1 to 7). The cells are not yet a script. `derived_features.py` and `02_split_derived.py` are to be written when needed (see 14.10). Files in `results/`: `train_split_derived.npy`, `test_split_derived.npy`, `kept_columns_derived.json`, `split_derived.json`, `split_summary_derived.txt`. The split must not be regenerated.
+
+**Feature checks (Cell 4, raw rows).**
+- Feature set B has 25 + 7 = 32 columns. No NaN or infinite values. Every normal row has zero in all seven derived columns. No non-empty method outside GET, POST, TRACE and OPTIONS. No row has more than one method flag set.
+- Share of attack rows with a non-zero value: any method flag 0.054, `http_uri_len` 0.054, `http_query_len` 0.021, `http_file_data_len` 0.071. These agree with the shares in 14.4 (1 minus the empty share).
+- Largest lengths: URI 4,166, query 4,128, file data 1,665.
+
+**De-duplication (Cell 5), same recipe as A (features plus label, seed 42, random copy stays).**
+- 124,191 rows removed (A: 124,281), 33,609 rows remain (A: 33,519), which is 90 more.
+- Normal rows: 4,042 in both B and A. Attack rows: 29,567 in B, 29,477 in A.
+- The 90 extra rows come from four types: Vulnerability_scanner +53, SQL_injection +18, DDoS_HTTP +16, Backdoor +3. Every other type keeps exactly the same number of rows as in A.
+- Feature patterns that still appear with both labels: 18 (36 rows), as in A.
+
+**Split (Cell 6): 70/30, stratified by `Attack_label`, seed 42.**
+- 23,526 train rows and 10,083 test rows. Normal rows: 2,829 train and 1,213 test (identical counts to A). Attack share 0.880 in train and in test (A: 0.879). Always answering "attack" therefore scores about 0.880 accuracy on B's test rows.
+- Test rows per type: Normal 1,213, Backdoor 1,344, DDoS_HTTP 364, DDoS_TCP 1,759, DDoS_UDP 408, Port_Scanning 1,329, Ransomware 1,247, SQL_injection 189, Vulnerability_scanner 2,108, MITM 37, Password 7, Uploading 35, XSS 43, DDoS_ICMP 0, Fingerprinting 0. Per-type results are reliable only for the nine types with at least 100 test rows (the same nine as in A).
+- Identical feature vectors in both train and test (conflicting labels only): 9 (A: 6). The check for the same vector with the same label in both sets passed.
+
+**Outcome against the expectations in 14.7.**
+- The normal rows stayed at 4,042 and the normal test rows at 1,213, as predicted.
+- **The prediction that many more attack rows would survive was wrong.** The attack-row gain is 90 (0.3%), and XSS, Uploading, Password and Fingerprinting gained no rows. The cause was not investigated.
+- Consequence **[inferred]**: split B is practically split A with seven extra columns. Normal rows are untouched, so the false-alarm side cannot improve through new normal rows.
+
+**Design decision, 2026-12-15.** A paired split (keep A's train/test assignment and add the 90 new rows to the same set as the A row each was merged with) was offered, because it would make A and B differ only in the seven columns. A decided to keep the fresh split of 14.2 as written. **[inferred]** Consequence: the A versus B comparison mixes the effect of the features with the effect of which rows landed in the test set. On 1,213 normal test rows the FPR interval is about 1.7 points either way, so FPR differences under about 2 points cannot be credited to the features. Compare cross-validated training scores as well, and report the limitation.
+
+**[proposed, A to confirm]** B counts as an improvement over A only if balanced accuracy is higher by more than 0.01 in cross-validation and on the test rows, and the gain still holds after the leak control and the run without `tcp.len`. Anything smaller is reported as no change.
+
+### 14.10 Next steps for split B **[pending]**
+1. Controls on split B (shuffled labels, integrity checks, add-back of dropped groups, without `tcp.len`, MITM with and without, and the leak control of rule 4). Before them: how often each derived feature is non-zero within each attack type, on the training rows only (to see whether Ransomware and Backdoor carry any HTTP content).
+2. Hand the split over to teammate B. Their scripts (`common_numeric.py` and the numbered scripts) load `*_numeric` files by name and select columns with `df.iloc[idx][cols]`, which fails for derived columns. They need a loader that builds the derived columns with the shared function, so `derived_features.py` has to be written first.
+3. **[proposed]** Run LightGBM only on split B, with the same 36-setting search and rules, and leave XGBoost out. A and teammate B to confirm.
+4. Tag the frozen split (suggested `split-derived-v1`) after the commit.
