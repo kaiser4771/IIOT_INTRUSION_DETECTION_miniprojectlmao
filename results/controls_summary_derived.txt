@@ -1,0 +1,98 @@
+Controls on split B (derived), training rows only: 23526 rows, 32 features, 2829 normal, 20697 attack. Depth-6 tree, 5-fold CV, seed 42.
+
+== DERIVED FEATURES BY ATTACK TYPE (share of training rows non-zero) ==
+                       train_rows  any method flag  uri_len > 0  query_len > 0  file_data_len > 0
+type                                                                                             
+Backdoor                     3179            0.000        0.000          0.000              0.000
+DDoS_HTTP                     790            0.000        0.000          0.000              0.135
+DDoS_ICMP                       1            0.000        0.000          0.000              0.000
+DDoS_TCP                     4251            0.000        0.000          0.000              0.000
+DDoS_UDP                      994            0.000        0.000          0.000              0.000
+MITM                           78            0.000        0.000          0.000              0.000
+Normal                       2829            0.000        0.000          0.000              0.000
+Password                       29            0.138        0.138          0.000              0.103
+Port_Scanning                3067            0.000        0.000          0.000              0.000
+Ransomware                   2829            0.000        0.000          0.000              0.000
+SQL_injection                 414            0.268        0.268          0.268              0.000
+Uploading                      80            0.000        0.000          0.000              0.000
+Vulnerability_scanner        4908            0.486        0.483          0.213              0.861
+XSS                            77            0.169        0.169          0.000              0.104
+
+== BASELINE AND WITH/WITHOUT DERIVED, WITH/WITHOUT tcp.len ==
+                feature set  n_features  bal_acc   fpr  mitm_recall
+                 A features          25    0.951 0.098          1.0
+                A + derived          32    0.951 0.098          1.0
+          A without tcp.len          24    0.762 0.475          1.0
+A + derived without tcp.len          31    0.763 0.473          1.0
+
+== CONTROL 1: SHUFFLED LABELS ==
+Balanced accuracy: [0.5, 0.501, 0.5, 0.5, 0.5]  -> PASS
+
+== CONTROL 2: ADD BACK DROPPED GROUPS ==
+                                group  new_cols  bal_acc  d_bal_acc   fpr  mitm_recall  d_mitm  jump
+           artifact (MITM-only quirk)         5    0.981      0.030 0.038          1.0     0.0  True
+                       address / time         9    0.997      0.046 0.007          1.0     0.0  True
+                              ID-like         5    0.953      0.003 0.093          1.0     0.0 False
+ports (added back later as a control)         2    0.992      0.042 0.015          1.0     0.0  True
+             text (numeric-only rule)        26    1.000      0.049 0.000          1.0     0.0  True
+                   ALL dropped groups        47    1.000      0.049 0.000          1.0     0.0  True
+
+== ID-LIKE REPRODUCTION (A's rows versus B's rows) ==
+                          rows  bal_acc_without  fpr_without  bal_acc_with_idlike  fpr_with_idlike
+A's training rows, 25 features            0.950        0.100                0.973            0.054
+B's training rows, 25 features            0.951        0.098                0.953            0.093
+
+== CONTROL 3: SINGLE-FEATURE SCAN (top 10) ==
+           feature  bal_acc  review
+           tcp.len    0.832    True
+           tcp.ack    0.627   False
+    udp.time_delta    0.505   False
+dns.retransmission    0.504   False
+        dns.qry.qu    0.504   False
+      dns.qry.name    0.501   False
+       arp.hw.size    0.500   False
+        arp.opcode    0.500   False
+tcp.connection.syn    0.500   False
+tcp.connection.rst    0.500   False
+Derived features alone:
+            feature  bal_acc  review
+http_method_OPTIONS      0.5   False
+    http_method_GET      0.5   False
+   http_method_POST      0.5   False
+  http_method_TRACE      0.5   False
+     http_query_len      0.5   False
+       http_uri_len      0.5   False
+ http_file_data_len      0.5   False
+
+== CONTROL 4: INTEGRITY ==
+PASS - row numbers valid
+PASS - no repeats inside a set
+PASS - train and test do not overlap
+PASS - no identical vector + label in both sets
+PASS - no repeated vector + label in train + test
+PASS - no forbidden column is a feature
+PASS - features = A's numeric columns + derived
+PASS - features numeric and finite
+PASS - derived features zero for every normal row
+PASS - sizes match split_derived.json
+PASS - attack share within 1 point
+Info: identical feature vectors in both sets (conflicting labels only): 9
+
+== LEAK CONTROL: HOW THE EMPTY VALUE IS WRITTEN ==
+                 feature set  n_features  bal_acc   fpr
+     32 features (reference)          32    0.951 0.098
+    + MQTT/DNS writing flags          42    1.000 0.000
++ HTTP/payload writing flags          44    0.952 0.097
+
+== MITM WITH AND WITHOUT ==
+                feature set training rows  n_rows  bal_acc   fpr
+                32 features     with MITM   23526    0.951 0.098
+                32 features  without MITM   23448    0.950 0.100
+32 features without tcp.len     with MITM   23526    0.763 0.473
+32 features without tcp.len  without MITM   23448    0.764 0.472
+
+== VERDICT ==
+Control 1 (shuffled labels): PASS
+Control 2 (add-back), groups with a jump: ['artifact (MITM-only quirk)', 'address / time', 'ports (added back later as a control)', 'text (numeric-only rule)', 'ALL dropped groups']; without a jump: ['ID-like']
+Control 3 (single feature), features to review: ['tcp.len']
+Control 4 (integrity): PASS

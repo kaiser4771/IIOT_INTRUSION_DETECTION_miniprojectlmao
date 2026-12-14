@@ -1,0 +1,459 @@
+{
+  "by_type": [
+    {
+      "type": "Backdoor",
+      "train_rows": 3179,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "DDoS_HTTP",
+      "train_rows": 790,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.135
+    },
+    {
+      "type": "DDoS_ICMP",
+      "train_rows": 1,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "DDoS_TCP",
+      "train_rows": 4251,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "DDoS_UDP",
+      "train_rows": 994,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "MITM",
+      "train_rows": 78,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "Normal",
+      "train_rows": 2829,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "Password",
+      "train_rows": 29,
+      "any method flag": 0.138,
+      "uri_len > 0": 0.138,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.103
+    },
+    {
+      "type": "Port_Scanning",
+      "train_rows": 3067,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "Ransomware",
+      "train_rows": 2829,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "SQL_injection",
+      "train_rows": 414,
+      "any method flag": 0.268,
+      "uri_len > 0": 0.268,
+      "query_len > 0": 0.268,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "Uploading",
+      "train_rows": 80,
+      "any method flag": 0.0,
+      "uri_len > 0": 0.0,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.0
+    },
+    {
+      "type": "Vulnerability_scanner",
+      "train_rows": 4908,
+      "any method flag": 0.486,
+      "uri_len > 0": 0.483,
+      "query_len > 0": 0.213,
+      "file_data_len > 0": 0.861
+    },
+    {
+      "type": "XSS",
+      "train_rows": 77,
+      "any method flag": 0.169,
+      "uri_len > 0": 0.169,
+      "query_len > 0": 0.0,
+      "file_data_len > 0": 0.104
+    }
+  ],
+  "feature_sets": [
+    {
+      "feature set": "A features",
+      "n_features": 25,
+      "bal_acc": 0.951,
+      "fpr": 0.098,
+      "mitm_recall": 1.0
+    },
+    {
+      "feature set": "A + derived",
+      "n_features": 32,
+      "bal_acc": 0.951,
+      "fpr": 0.098,
+      "mitm_recall": 1.0
+    },
+    {
+      "feature set": "A without tcp.len",
+      "n_features": 24,
+      "bal_acc": 0.762,
+      "fpr": 0.475,
+      "mitm_recall": 1.0
+    },
+    {
+      "feature set": "A + derived without tcp.len",
+      "n_features": 31,
+      "bal_acc": 0.763,
+      "fpr": 0.473,
+      "mitm_recall": 1.0
+    }
+  ],
+  "shuffled_bal_acc": [
+    0.4999351599923985,
+    0.5007705483005283,
+    0.5001996436899401,
+    0.5000394266186087,
+    0.49989447807534154
+  ],
+  "control1_pass": true,
+  "addback": [
+    {
+      "group": "artifact (MITM-only quirk)",
+      "new_cols": 5,
+      "bal_acc": 0.981,
+      "d_bal_acc": 0.0303,
+      "fpr": 0.0378,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "address / time",
+      "new_cols": 9,
+      "bal_acc": 0.9966,
+      "d_bal_acc": 0.0458,
+      "fpr": 0.0067,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "ID-like",
+      "new_cols": 5,
+      "bal_acc": 0.9533,
+      "d_bal_acc": 0.0026,
+      "fpr": 0.093,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": false
+    },
+    {
+      "group": "ports (added back later as a control)",
+      "new_cols": 2,
+      "bal_acc": 0.9923,
+      "d_bal_acc": 0.0416,
+      "fpr": 0.0152,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "text (numeric-only rule)",
+      "new_cols": 26,
+      "bal_acc": 1.0,
+      "d_bal_acc": 0.0492,
+      "fpr": 0.0,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    },
+    {
+      "group": "ALL dropped groups",
+      "new_cols": 47,
+      "bal_acc": 0.9998,
+      "d_bal_acc": 0.0491,
+      "fpr": 0.0004,
+      "mitm_recall": 1.0,
+      "d_mitm": 0.0,
+      "jump": true
+    }
+  ],
+  "idlike_reproduction": [
+    {
+      "rows": "A's training rows, 25 features",
+      "bal_acc_without": 0.95,
+      "fpr_without": 0.1,
+      "bal_acc_with_idlike": 0.973,
+      "fpr_with_idlike": 0.054
+    },
+    {
+      "rows": "B's training rows, 25 features",
+      "bal_acc_without": 0.951,
+      "fpr_without": 0.098,
+      "bal_acc_with_idlike": 0.953,
+      "fpr_with_idlike": 0.093
+    }
+  ],
+  "single_feature": [
+    {
+      "feature": "tcp.len",
+      "bal_acc": 0.8323,
+      "review": true
+    },
+    {
+      "feature": "tcp.ack",
+      "bal_acc": 0.6269,
+      "review": false
+    },
+    {
+      "feature": "udp.time_delta",
+      "bal_acc": 0.5046,
+      "review": false
+    },
+    {
+      "feature": "dns.retransmission",
+      "bal_acc": 0.5039,
+      "review": false
+    },
+    {
+      "feature": "dns.qry.qu",
+      "bal_acc": 0.5039,
+      "review": false
+    },
+    {
+      "feature": "dns.qry.name",
+      "bal_acc": 0.5005,
+      "review": false
+    },
+    {
+      "feature": "arp.hw.size",
+      "bal_acc": 0.5003,
+      "review": false
+    },
+    {
+      "feature": "arp.opcode",
+      "bal_acc": 0.5002,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.syn",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.rst",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.fin",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http.response",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http.content_length",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.flags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.flags.ack",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "dns.retransmit_request",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.ver",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.conflag.cleansess",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.conflags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.hdrflags",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.msgtype",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.proto_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "mqtt.topic_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_method_OPTIONS",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_method_GET",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_method_POST",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_method_TRACE",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_query_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_uri_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "http_file_data_len",
+      "bal_acc": 0.5,
+      "review": false
+    },
+    {
+      "feature": "tcp.connection.synack",
+      "bal_acc": 0.5,
+      "review": false
+    }
+  ],
+  "integrity": {
+    "row numbers valid": true,
+    "no repeats inside a set": true,
+    "train and test do not overlap": true,
+    "no identical vector + label in both sets": true,
+    "no repeated vector + label in train + test": true,
+    "no forbidden column is a feature": true,
+    "features = A's numeric columns + derived": true,
+    "features numeric and finite": true,
+    "derived features zero for every normal row": true,
+    "sizes match split_derived.json": true,
+    "attack share within 1 point": true
+  },
+  "integrity_info_both_sets": 9,
+  "control4_pass": true,
+  "leak_control": [
+    {
+      "feature set": "32 features (reference)",
+      "n_features": 32,
+      "bal_acc": 0.951,
+      "fpr": 0.098
+    },
+    {
+      "feature set": "+ MQTT/DNS writing flags",
+      "n_features": 42,
+      "bal_acc": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "feature set": "+ HTTP/payload writing flags",
+      "n_features": 44,
+      "bal_acc": 0.952,
+      "fpr": 0.097
+    }
+  ],
+  "mitm_with_without": [
+    {
+      "feature set": "32 features",
+      "training rows": "with MITM",
+      "n_rows": 23526,
+      "bal_acc": 0.951,
+      "fpr": 0.098
+    },
+    {
+      "feature set": "32 features",
+      "training rows": "without MITM",
+      "n_rows": 23448,
+      "bal_acc": 0.95,
+      "fpr": 0.1
+    },
+    {
+      "feature set": "32 features without tcp.len",
+      "training rows": "with MITM",
+      "n_rows": 23526,
+      "bal_acc": 0.763,
+      "fpr": 0.473
+    },
+    {
+      "feature set": "32 features without tcp.len",
+      "training rows": "without MITM",
+      "n_rows": 23448,
+      "bal_acc": 0.764,
+      "fpr": 0.472
+    }
+  ]
+}
