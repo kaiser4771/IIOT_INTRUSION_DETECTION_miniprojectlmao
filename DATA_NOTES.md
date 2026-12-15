@@ -343,7 +343,8 @@ A later feature set B gets its own name (for example `derived`) and its own spli
 ## Change log (continued)
 
 - 2026-12-15: Added section 14 (split B `derived`: decision, rules, text-column inspection, payload check). Updated section 9 rows 1, 4, 6 and 8, and marked the Option B proposal in 13.9 as overruled. No change to split A, its files or the tag `split-numeric-v1`.
-- 2026-12-15 (later): Split B built and frozen (section 14.9). Records that 14.7's prediction of many extra attack rows was wrong (only 90 extra), and that the fresh split of 14.2 was kept after a paired split was offered. Files: `*_derived.*` in `results/`, notebooks `02b_inspect_text.ipynb` and `02_split_derived.ipynb`.
+- 2026-12-17: Split B built and frozen (section 14.9). Records that 14.7's prediction of many extra attack rows was wrong (only 90 extra), and that the fresh split of 14.2 was kept after a paired split was offered. Files: `*_derived.*` in `results/`, notebooks `02b_inspect_text.ipynb` and `02_split_derived.ipynb`.
+- 2026-12-17: Controls on split B run on the training rows (section 14.11). Files `controls_derived.json`, `controls_summary_derived.txt`, notebook `03_controls_derived.ipynb`. `src/scripts/derived_features.py` written. Open item: whether and how to run the model pipeline on split B (14.10, item 3).
 
 - [fill in date]: Added section 12 (numeric-only split results). Stratification changed from type to label after `DDoS_ICMP` was left with 1 row. Split files are named `train_split_numeric.npy`, `test_split_numeric.npy` and so on.
 
@@ -491,7 +492,7 @@ Written 2026-12-15, before any split B code or result exists. Source of the numb
 - Whether the supervisor's wording changes row 8 in any way. A must add the wording to row 6.
 
 
-### 14.9 Split B built and frozen **[observed]**, 2026-12-15
+### 14.9 Split B built and frozen **[observed]**, 2026-12-17
 Source: notebook `src/notebooks/02_split_derived.ipynb` (Cells 1 to 7). The cells are not yet a script. `derived_features.py` and `02_split_derived.py` are to be written when needed (see 14.10). Files in `results/`: `train_split_derived.npy`, `test_split_derived.npy`, `kept_columns_derived.json`, `split_derived.json`, `split_summary_derived.txt`. The split must not be regenerated.
 
 **Feature checks (Cell 4, raw rows).**
@@ -513,14 +514,77 @@ Source: notebook `src/notebooks/02_split_derived.ipynb` (Cells 1 to 7). The cell
 **Outcome against the expectations in 14.7.**
 - The normal rows stayed at 4,042 and the normal test rows at 1,213, as predicted.
 - **The prediction that many more attack rows would survive was wrong.** The attack-row gain is 90 (0.3%), and XSS, Uploading, Password and Fingerprinting gained no rows. The cause was not investigated.
+- **Correction to 14.3 rule 5 and to what was said when the split was planned:** the normal test count is 1,213, the same as in A, so the count targets still apply (at most 60 false alarms for FPR 0.05, at most 24 for 0.02). The test rows themselves are a different random sample.
 - Consequence **[inferred]**: split B is practically split A with seven extra columns. Normal rows are untouched, so the false-alarm side cannot improve through new normal rows.
 
-**Design decision, 2026-12-15.** A paired split (keep A's train/test assignment and add the 90 new rows to the same set as the A row each was merged with) was offered, because it would make A and B differ only in the seven columns. A decided to keep the fresh split of 14.2 as written. **[inferred]** Consequence: the A versus B comparison mixes the effect of the features with the effect of which rows landed in the test set. On 1,213 normal test rows the FPR interval is about 1.7 points either way, so FPR differences under about 2 points cannot be credited to the features. Compare cross-validated training scores as well, and report the limitation.
+**Design decision, 2026-12-17.** A paired split (keep A's train/test assignment and add the 90 new rows to the same set as the A row each was merged with) was offered, because it would make A and B differ only in the seven columns. A decided to keep the fresh split of 14.2 as written. **[inferred]** Consequence: the A versus B comparison mixes the effect of the features with the effect of which rows landed in the test set. On 1,213 normal test rows the FPR interval is about 1.7 points either way, so FPR differences under about 2 points cannot be credited to the features. Compare cross-validated training scores as well, and report the limitation.
 
 **[proposed, A to confirm]** B counts as an improvement over A only if balanced accuracy is higher by more than 0.01 in cross-validation and on the test rows, and the gain still holds after the leak control and the run without `tcp.len`. Anything smaller is reported as no change.
 
+**Dates and the git history.** The dates in these notes are the real dates. Git commit dates come from the clock of the antiX virtual machine and are wrong: commit `72ac84d` (the split B files) shows 2026-12-13 although it was made on or after 2026-12-17, and it is dated before its parent commit (2026-12-15). Do not read the order of work from the commit dates. History is not rewritten (no force push).
+
 ### 14.10 Next steps for split B **[pending]**
-1. Controls on split B (shuffled labels, integrity checks, add-back of dropped groups, without `tcp.len`, MITM with and without, and the leak control of rule 4). Before them: how often each derived feature is non-zero within each attack type, on the training rows only (to see whether Ransomware and Backdoor carry any HTTP content).
-2. Hand the split over to teammate B. Their scripts (`common_numeric.py` and the numbered scripts) load `*_numeric` files by name and select columns with `df.iloc[idx][cols]`, which fails for derived columns. They need a loader that builds the derived columns with the shared function, so `derived_features.py` has to be written first.
-3. **[proposed]** Run LightGBM only on split B, with the same 36-setting search and rules, and leave XGBoost out. A and teammate B to confirm.
-4. Tag the frozen split (suggested `split-derived-v1`) after the commit.
+1. **[done 2026-12-17]** Controls on split B (section 14.11).
+2. **[done 2026-12-17]** `src/scripts/derived_features.py` written: `load_derived()` returns the raw table, the 32-column feature table `X`, the train and test positions and the column names (use `X.iloc[tr]`, `X.iloc[te]`). Running `python src/scripts/derived_features.py` checks it against the frozen split files (read-only). Teammate B's `common_numeric.py` has the 25 columns and the 23,463 / 10,056 sizes hard-coded, so B needs a parallel loader built on `load_derived()`, not an edit of the numeric one. Tested only on fake data when written; the first run on the real data is by A.
+3. **[pending, B's answer to be recorded here before any model runs on split B]** How far to run the model pipeline on split B. The controls (14.11) already show no effect of the seven features on the depth-6 tree, and the features are zero for Backdoor and Ransomware, the two types behind the misses on split A. Options: (b) LightGBM only, cross-validation on the training rows only (same 36-setting search, no test rows opened; the test rows would be opened only if cross-validation shows a gain above 0.01 balanced accuracy over split A's 0.9505, the condition in 14.9); (c) the full pipeline with one test use. A is considering both and passes the choice to teammate B as a decision. Option (a), no model pipeline on B, was the third option and is not chosen. Whichever is picked is a change of plan made after seeing the controls, and is recorded as such. Teammate B's agreement is needed, because the scripts are theirs.
+4. **[done 2026-12-17]** Tag `split-derived-v1`. The tag `split-numeric-v1` for split A still does not exist.
+
+### 14.11 Controls on split B **[observed]**, 2026-12-17
+Source: notebook `src/notebooks/03_controls_derived.ipynb` (Cells 1 to 12), training rows only (23,526 rows: 2,829 normal, 20,697 attack; 32 features). Depth-6 decision tree, 5-fold cross-validation, seed 42. The test rows are not loaded by any model. Files: `results/controls_derived.json`, `results/controls_summary_derived.txt`. Run date: 2026-12-17.
+
+**Derived features by attack type (share of training rows with a non-zero value).** Normal, Backdoor (3,179 rows), Ransomware (2,829), DDoS_TCP, DDoS_UDP, DDoS_ICMP, Port_Scanning, MITM and Uploading (80) are 0.000 in all four columns. DDoS_HTTP (790): file data 0.135, the rest 0.000. Password (29): method 0.138, URI 0.138, file data 0.103. SQL_injection (414): method, URI and query 0.268. Vulnerability_scanner (4,908): method 0.486, URI 0.483, query 0.213, file data 0.861. XSS (77): method 0.169, URI 0.169, file data 0.104. The derived features therefore cannot help with Backdoor and Ransomware.
+
+**With and without the derived features, with and without `tcp.len`.**
+
+| Feature set | Features | Balanced accuracy | FPR |
+|---|---|---|---|
+| A (25) | 25 | 0.951 | 0.098 |
+| A + derived | 32 | 0.951 | 0.098 |
+| A without `tcp.len` | 24 | 0.762 | 0.475 |
+| A + derived without `tcp.len` | 31 | 0.763 | 0.473 |
+
+Reference from split A (section 13): 0.950 and 0.100; 0.763 and 0.474. The seven features change the tree by 0 to 0.001 in balanced accuracy, which is noise (one false alarm moves FPR by 0.0004 on 2,829 normal rows). **[inferred]** This is one shallow tree, so it is strong evidence for this feature set, not proof for every model. The 0.763 is the unweighted tree control and is not the project baseline. Teammate B's class-weighted models without `tcp.len` reach 0.902 to 0.908 in cross-validation on split A (`RESULTS_MODELS.md`, Table 6).
+
+**Control 1, shuffled labels:** balanced accuracy 0.5, 0.501, 0.5, 0.5, 0.5. PASS. A score of exactly 0.5 means the tree predicted the majority class, so the control only catches strong leaks.
+
+**Control 2, add back the dropped groups (baseline 0.951, FPR 0.098):**
+
+| Group | New columns | Balanced accuracy | FPR | Jump |
+|---|---|---|---|---|
+| artifact (MITM-only quirk) | 5 | 0.981 | 0.038 | yes |
+| address / time | 9 | 0.997 | 0.007 | yes |
+| ID-like | 5 | 0.953 | 0.093 | **no** |
+| ports | 2 | 0.992 | 0.015 | yes |
+| text (numeric-only rule) | 26 | 1.000 | 0.000 | yes |
+| ALL dropped groups | 47 | 1.000 | 0.000 | yes |
+
+- The ID-like group raised the score by 0.023 on split A (0.973) but by 0.003 on B. Reproduction check (`controls_derived.json`, key `idlike_reproduction`): on A's own training rows the same code gives 0.950 and 0.100 without the group and 0.973 and 0.054 with it, so the code is right. On B's training rows with only A's 25 features it gives 0.951 and 0.098 without the group and 0.953 and 0.093 with it, so the seven derived columns are not the cause. **[inferred]** The difference comes from which rows the tree sees. The cause was not investigated further.
+- The ID-like columns stay dropped. They were excluded because of what they are (identifiers and checksums), not because of a score.
+
+**Control 3, single-feature scan (depth-3 tree):** `tcp.len` 0.832 (the only feature above 0.70), `tcp.ack` 0.627, every other column 0.500 to 0.505. All seven derived features score exactly 0.500. **[inferred]** They are zero for every normal row and non-zero for only some attack rows, so a single split calls the whole zero side attack. Their information is on the attack side only, which balanced accuracy cannot show.
+
+**Control 4, integrity:** all eleven checks PASS, including that every derived feature is zero for every normal row and that the 32 columns are exactly A's 25 plus the seven derived. Info: 9 identical feature vectors in both sets (conflicting labels only).
+
+**Leak control (flags for how the empty value is written, `0` versus `0.0`):**
+
+| Feature set | Features | Balanced accuracy | FPR |
+|---|---|---|---|
+| 32 features | 32 | 0.951 | 0.098 |
+| + MQTT and DNS writing flags | 42 | 1.000 | 0.000 |
+| + HTTP and payload writing flags | 44 | 0.952 | 0.097 |
+
+- **[observed]** Ten 0/1 flags that only record how the empty value was spelled in the five MQTT and DNS columns give a perfect score. The recording artifact is real, and scores on this dataset are an upper bound.
+- **[observed]** The same kind of flags for the six HTTP and payload columns change nothing (+0.001). Rule 1 is therefore not what kept the derived features free of this leak, but it stays, because it makes the features independent of spelling by construction. **[inferred]** The `0` flag is true for 13% to 41% of attack rows in these columns, probably rows the tree already classifies correctly. Not checked.
+
+**MITM with and without (78 MITM training rows):**
+
+| Feature set | Training rows | Balanced accuracy | FPR |
+|---|---|---|---|
+| 32 features | 23,526 (with) | 0.951 | 0.098 |
+| 32 features | 23,448 (without) | 0.950 | 0.100 |
+| 32 features without `tcp.len` | 23,526 (with) | 0.763 | 0.473 |
+| 32 features without `tcp.len` | 23,448 (without) | 0.764 | 0.472 |
+
+The differences are noise, in line with teammate B's finding on split A.
+
+**Verdict.** Control 1 PASS; Control 2 jumps for every group except ID-like; Control 3 flags only `tcp.len`; Control 4 PASS. The controls give no sign that the derived features leak, and no sign that they help.
