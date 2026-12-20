@@ -588,3 +588,6 @@ Reference from split A (section 13): 0.950 and 0.100; 0.763 and 0.474. The seven
 The differences are noise, in line with teammate B's finding on split A.
 
 **Verdict.** Control 1 PASS; Control 2 jumps for every group except ID-like; Control 3 flags only `tcp.len`; Control 4 PASS. The controls give no sign that the derived features leak, and no sign that they help.
+
+
+Item 3 decision (2026-12-20): option (c). LightGBM on split B: the same 36-setting CV search and rules as PLAN_MODELS.md on the 23,526 training rows, then 05 run once on the test rows for the full 32-feature model. No XGBoost, sensitivity or reduction runs on split B unless added later. Improvement rule 14.9 unchanged (more than 0.01 higher balanced accuracy in CV and on test, surviving the leak control and the run without tcp.len). This is a change of plan made after seeing the controls on split B. Decided by A, recorded 2026-12-20.
